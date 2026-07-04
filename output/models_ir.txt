@@ -1,0 +1,68 @@
+=== THREE ADDRESS CODE (TAC) ===
+  0:   IMPORT module -> ImportStatement [Line: 1], ( module_name : uuid )
+|   |   Imported [Line: 1], ( name : uuid )
+  1:   IMPORT module -> ImportStatement [Line: 2], ( module_name : os )
+|   |   Imported [Line: 2], ( name : os )
+  2:   IMPORT module -> ImportStatement [Line: 3], ( module_name : datetime )
+|   |   Imported [Line: 3], ( name : datetime )
+  3: CLASS Product
+  4:   products = {...}
+  5: FUNC __init__(5 params)
+  6:   self.method(...) = Subscript [Line: 11] ( null  ( FunctionCall [Line: 11] ( str ( MethodAccess [Line: 11] ( uuid .FunctionCall [Line: 11] ( uuid4 (  ) )  ) [ 8: ] )
+  7:   self.method(...) = name
+  8:   self.method(...) = float(...)
+  9:   self.method(...) = details
+ 10:   self.method(...) = image_filename
+ 11:   self.method(...) = datetime.method(...)
+ 12: END FUNC
+ 13: FUNC to_dict(1 params)
+ 14:   RETURN None
+ 15: END FUNC
+ 16: FUNC save(2 params)
+ 17:   Subscript [Line: 32] ( null  ( MethodAccess [Line: 32] ( cls .SimpleVariable [Line: 32] ( products  )  )  [ product.id ] ) = product.method(...)
+ 18:   RETURN None
+ 19: END FUNC
+ 20: FUNC get_all(1 params)
+ 21:   RETURN None
+ 22: END FUNC
+ 23: FUNC get_by_id(2 params)
+ 24:   RETURN None
+ 25: END FUNC
+ 26: FUNC delete(2 params)
+ 27:   IF ComparisonExpression [Line: 48]
+|   |   |   SimpleVariable [Line: 48] ( product_id  ) 
+|   |   |   in MethodAccess [Line: 48] ( cls .SimpleVariable [Line: 48] ( products  )  )  FALSE GOTO L0
+ 28:   product = Subscript [Line: 50] ( null  ( MethodAccess [Line: 50] ( cls .SimpleVariable [Line: 50] ( products  )  )  [ product_id ] )
+ 29:   IF ComparisonExpression [Line: 51]
+|   |   |   MethodAccess [Line: 51] ( product .FunctionCall [Line: 51] ( get ( 'image_filename' ) )  FALSE GOTO L2
+ 30:   image_path = os.method(...)
+ 31:   IF ComparisonExpression [Line: 53]
+|   |   |   MethodAccess [Line: 53] ( os .SimpleVariable [Line: 53] ( path  ) .FunctionCall [Line: 53] ( exists ( image_path ) )  FALSE GOTO L4
+ 32:   GOTO L5
+ 33: L4:
+ 34: L5:
+ 35:   GOTO L3
+ 36: L2:
+ 37: L3:
+ 38:   RETURN None
+ 39:   GOTO L1
+ 40: L0:
+ 41: L1:
+ 42:   RETURN None
+ 43: END FUNC
+ 44: FUNC update(5 params)
+ 45:   IF ComparisonExpression [Line: 65]
+|   |   |   SimpleVariable [Line: 65] ( product_id  ) 
+|   |   |   in MethodAccess [Line: 65] ( cls .SimpleVariable [Line: 65] ( products  )  )  FALSE GOTO L6
+ 46:   Subscript [Line: 66] ( null  ( Subscript [Line: 66] ( null  ( MethodAccess [Line: 66] ( cls .SimpleVariable [Line: 66] ( products  )  )  [ product_id ] ) [ 'name' ] ) = name
+ 47:   Subscript [Line: 67] ( null  ( Subscript [Line: 67] ( null  ( MethodAccess [Line: 67] ( cls .SimpleVariable [Line: 67] ( products  )  )  [ product_id ] ) [ 'price' ] ) = float(...)
+ 48:   Subscript [Line: 68] ( null  ( Subscript [Line: 68] ( null  ( MethodAccess [Line: 68] ( cls .SimpleVariable [Line: 68] ( products  )  )  [ product_id ] ) [ 'details' ] ) = details
+ 49:   RETURN None
+ 50:   GOTO L7
+ 51: L6:
+ 52: L7:
+ 53:   RETURN None
+ 54: END FUNC
+ 55: END CLASS
+=== END TAC ===
+

@@ -1,0 +1,141 @@
+=== THREE ADDRESS CODE (TAC) ===
+  0:   IMPORT module -> ImportStatement [Line: 1], ( module_name : flask )
+|   |   Imported [Line: 1], ( name : Flask )
+|   |   Imported [Line: 1], ( name : render_template )
+|   |   Imported [Line: 1], ( name : request )
+|   |   Imported [Line: 1], ( name : redirect )
+|   |   Imported [Line: 1], ( name : url_for )
+|   |   Imported [Line: 1], ( name : flash )
+  1:   IMPORT module -> ImportStatement [Line: 2], ( module_name : werkzeug.utils )
+|   |   Imported [Line: 2], ( name : secure_filename )
+  2:   IMPORT module -> ImportStatement [Line: 3], ( module_name : os )
+|   |   Imported [Line: 3], ( name : os )
+  3:   IMPORT module -> ImportStatement [Line: 4], ( module_name : models )
+|   |   Imported [Line: 4], ( name : Product )
+  4:   IMPORT module -> ImportStatement [Line: 5], ( module_name : forms )
+|   |   Imported [Line: 5], ( name : ProductForm )
+  5:   app = Flask(...)
+  6:   Subscript [Line: 8] ( null  ( MethodAccess [Line: 8] ( app .SimpleVariable [Line: 8] ( config  )  )  [ 'SECRET_KEY' ] ) = 'your-secret-key-here-change-this'
+  7:   Subscript [Line: 9] ( null  ( MethodAccess [Line: 9] ( app .SimpleVariable [Line: 9] ( config  )  )  [ 'UPLOAD_FOLDER' ] ) = 'static/uploads'
+  8:   Subscript [Line: 10] ( null  ( MethodAccess [Line: 10] ( app .SimpleVariable [Line: 10] ( config  )  )  [ 'MAX_CONTENT_LENGTH' ] ) = SimpleVariable [Line: 10] ( 16  ) *SimpleVariable [Line: 10] ( 1024  ) *SimpleVariable [Line: 10] ( 1024  ) 
+  9:   ALLOWED_EXTENSIONS = {SimpleVariable [Line: 16] ( 'png'  ) , SimpleVariable [Line: 16] ( 'jpg'  ) , SimpleVariable [Line: 16] ( 'jpeg'  ) , SimpleVariable [Line: 16] ( 'gif'  ) , SimpleVariable [Line: 16] ( 'webp'  ) }
+ 10: FUNC allowed_file(1 params)
+ 11:   RETURN None
+ 12: END FUNC
+ 13: FUNC init_sample_products(0 params)
+ 14:   IF NotExpression [Line: 25]
+|   ComparisonExpression [Line: 25]
+|   |   |   MethodAccess [Line: 25] ( Product .FunctionCall [Line: 25] ( get_all (  ) )  FALSE GOTO L0
+ 15:   sample_products = [...]
+ 16: L2:
+ 17:   _iter = sample_products
+ 18:   GOTO L4
+ 19: L3:
+ 20:   product = _item
+ 21:   GOTO L2
+ 22: L4:
+ 23:   GOTO L1
+ 24: L0:
+ 25: L1:
+ 26: END FUNC
+ 27: FUNC index(0 params)
+ 28:   products = Product.method(...)
+ 29:   RETURN None
+ 30: END FUNC
+ 31: FUNC add_product(0 params)
+ 32:   form = ProductForm(...)
+ 33:   IF ComparisonExpression [Line: 50]
+|   |   |   MethodAccess [Line: 50] ( form .FunctionCall [Line: 50] ( validate_on_submit (  ) )  FALSE GOTO L5
+ 34:   image_filename = None
+ 35:   IF AndCondition [Line: 53]
+|   ComparisonExpression [Line: 53]
+|   |   |   MethodAccess [Line: 53] ( form .SimpleVariable [Line: 53] ( image  ) .SimpleVariable [Line: 53] ( data  )  ) 
+|   and
+|   ComparisonExpression [Line: 53]
+|   |   |   FunctionCall [Line: 53] ( allowed_file ( MethodAccess [Line: 53] ( form .SimpleVariable [Line: 53] ( image  ) .SimpleVariable [Line: 53] ( data  ) .SimpleVariable [Line: 53] ( filename  )  )  ) FALSE GOTO L7
+ 36:   filename = secure_filename(...)
+ 37:   unique_filename = FStringAtomExpression [Line: 56] ( null  ( f"{str(os.urandom(8).hex())}_{filename}" ) 
+ 38:   filepath = os.method(...)
+ 39:   image_filename = unique_filename
+ 40:   GOTO L8
+ 41: L7:
+ 42: L8:
+ 43:   product = Product(...)
+ 44:   RETURN None
+ 45:   GOTO L6
+ 46: L5:
+ 47: L6:
+ 48:   RETURN None
+ 49: END FUNC
+ 50: FUNC product_detail(1 params)
+ 51:   product = Product.method(...)
+ 52:   IF NotExpression [Line: 79]
+|   ComparisonExpression [Line: 79]
+|   |   |   SimpleVariable [Line: 79] ( product  )  FALSE GOTO L9
+ 53:   RETURN None
+ 54:   GOTO L10
+ 55: L9:
+ 56: L10:
+ 57:   RETURN None
+ 58: END FUNC
+ 59: FUNC delete_product(1 params)
+ 60:   IF ComparisonExpression [Line: 88]
+|   |   |   MethodAccess [Line: 88] ( Product .FunctionCall [Line: 88] ( delete ( product_id ) )  FALSE GOTO L11
+ 61:   GOTO L12
+ 62: L11:
+ 63: L12:
+ 64:   RETURN None
+ 65: END FUNC
+ 66: FUNC edit_product(1 params)
+ 67:   product = Product.method(...)
+ 68:   IF NotExpression [Line: 99]
+|   ComparisonExpression [Line: 99]
+|   |   |   SimpleVariable [Line: 99] ( product  )  FALSE GOTO L13
+ 69:   RETURN None
+ 70:   GOTO L14
+ 71: L13:
+ 72: L14:
+ 73:   form = ProductForm(...)
+ 74:   IF ComparisonExpression [Line: 105]
+|   |   |   MethodAccess [Line: 105] ( form .FunctionCall [Line: 105] ( validate_on_submit (  ) )  FALSE GOTO L15
+ 75:   IF AndCondition [Line: 115]
+|   ComparisonExpression [Line: 115]
+|   |   |   MethodAccess [Line: 115] ( form .SimpleVariable [Line: 115] ( image  ) .SimpleVariable [Line: 115] ( data  )  ) 
+|   and
+|   ComparisonExpression [Line: 115]
+|   |   |   FunctionCall [Line: 115] ( allowed_file ( MethodAccess [Line: 115] ( form .SimpleVariable [Line: 115] ( image  ) .SimpleVariable [Line: 115] ( data  ) .SimpleVariable [Line: 115] ( filename  )  )  ) FALSE GOTO L17
+ 76:   filename = secure_filename(...)
+ 77:   unique_filename = FStringAtomExpression [Line: 117] ( null  ( f"{str(os.urandom(8).hex())}_{filename}" ) 
+ 78:   filepath = os.method(...)
+ 79:   IF ComparisonExpression [Line: 122]
+|   |   |   MethodAccess [Line: 122] ( product .FunctionCall [Line: 122] ( get ( 'image_filename' ) )  FALSE GOTO L19
+ 80:   old_image_path = os.method(...)
+ 81:   IF ComparisonExpression [Line: 124]
+|   |   |   MethodAccess [Line: 124] ( os .SimpleVariable [Line: 124] ( path  ) .FunctionCall [Line: 124] ( exists ( old_image_path ) )  FALSE GOTO L21
+ 82:   GOTO L22
+ 83: L21:
+ 84: L22:
+ 85:   GOTO L20
+ 86: L19:
+ 87: L20:
+ 88:   Subscript [Line: 131] ( null  ( SimpleVariable [Line: 131] ( product  )  [ 'image_filename' ] ) = unique_filename
+ 89:   GOTO L18
+ 90: L17:
+ 91: L18:
+ 92:   RETURN None
+ 93:   GOTO L16
+ 94: L15:
+ 95: L16:
+ 96:   form.method(...) = Subscript [Line: 137] ( null  ( SimpleVariable [Line: 137] ( product  )  [ 'name' ] )
+ 97:   form.method(...) = Subscript [Line: 138] ( null  ( SimpleVariable [Line: 138] ( product  )  [ 'price' ] )
+ 98:   form.method(...) = Subscript [Line: 139] ( null  ( SimpleVariable [Line: 139] ( product  )  [ 'details' ] )
+ 99:   RETURN None
+100: END FUNC
+101:   IF ComparisonExpression [Line: 143]
+|   |   |   SimpleVariable [Line: 143] ( __name__  ) 
+|   |   |   == SimpleVariable [Line: 143] ( '__main__'  )  FALSE GOTO L23
+102:   GOTO L24
+103: L23:
+104: L24:
+=== END TAC ===
+
